@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}I miei biglietti{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h3 class="text-primary mb-4">🎟️ I miei biglietti</h3>
+
+    {% if biglietti %}
+    <div class="table-responsive">
+        <table class="table table-hover shadow-sm align-middle">
+        <thead class="table-primary">
+            <tr>
+            <th>Data</th>
+            <th>Tratta</th>
+            <th>Passeggero</th>
+            <th>Posto</th>
+            <th>Classe</th>
+            <th>Prezzo</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for b in biglietti %}
+            <tr>
+            <td>{{ b.volo_rel.data_volo.strftime('%d/%m/%Y') }}<br><small>{{ b.volo_rel.data_volo.strftime('%H:%M') }}</small></td>
+            <td><strong>{{ b.volo_rel.tratta_rel.decollo }}</strong> → <strong>{{ b.volo_rel.tratta_rel.atterraggio }}</strong></td>
+            <td>
+                {{ b.passeggero_rel.nome }} {{ b.passeggero_rel.cognome }}<br>
+                <small class="text-muted">Doc: {{ b.passeggero_rel.id_code }}</small>
+            </td>
+            <td><span class="badge bg-secondary">{{ b.posto }}</span></td>
+            <td>{{ b.classe }}</td>
+            <td class="fw-bold text-success">€{{ b.prezzo }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-info">Non hai ancora acquistato nessun biglietto.</div>
+    {% endif %}
+</div>
+{% endblock %}

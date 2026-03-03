@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Seleziona Posti{% endblock %}
+
+{% block content %}
+<style>
+  .seat-btn { width: 40px; height: 35px; margin: 2px; font-size: 0.7rem; padding: 0; }
+  
+  /* STILI CLASSI */
+  .seat-eco { border-color: #0d6efd; color: #0d6efd; } /* Blu */
+  .seat-bus { border-color: #ffc107; color: #ffc107; font-weight: bold; } /* Giallo */
+  .seat-lux { border-color: #6f42c1; color: #6f42c1; font-weight: 900; border-width: 2px; } /* Viola Luxury */
+  
+  .seat-occupied { background-color: #ccc; border-color: #ccc; color: white; pointer-events: none; }
+  
+  /* Selezionato */
+  .seat-check:checked + .seat-btn { background-color: currentColor; color: white; }
+</style>
+
+<div class="container my-4 text-center">
+  <h3 class="mb-3">Seleziona i posti</h3>
+  
+  <div class="d-flex justify-content-center gap-3 mb-4 small">
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-2 border-purple text-purple me-1" style="color: #6f42c1; border-color: #6f42c1;">L</span> Luxury (File 1-2)</div>
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-warning text-warning me-1">B</span> Business (File 3-5)</div>
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-primary text-primary me-1">E</span> Economy (File 6+)</div>
+  </div>
+
+  <form method="POST" action="{{ url_for('cliente.riepilogo', id_volo=volo.id_volo) }}">
+    <input type="hidden" name="num_passeggeri" value="{{ num_passeggeri }}">
+
+    {% for p in preferenze_passeggeri %}
+    
+    <input type="hidden" name="bagagli_stiva_{{ p.index }}" value="{{ p.bag_stiva }}">
+    <input type="hidden" name="bagagli_mano_{{ p.index }}" value="{{ p.bag_mano }}">
+    {% if p.priority %}<input type="hidden" name="priority_{{ p.index }}" value="1">{% endif %}
+
+    <div class="card mb-5 border-secondary">
+        <div class="card-header bg-secondary text-white fw-bold">
+            Passeggero {{ p.index }}
+        </div>
+        <div class="card-body">
+            <h6 class="text-muted mb-3">Scegli il posto sulla mappa</h6>
+            
+            <div class="d-inline-block border p-3 rounded bg-white">
+                {% set file = (volo.aereo_rel.posti_totali // 6) + 1 %}
+                {% for r in range(1, file) %}
+                <div class="d-flex justify-content-center">
+                    {% for c in ['A','B','C','D','E','F'] %}
+                        {% set posto = r ~ c %}
+                        
+                        {# --- LOGICA CLASSI --- #}
+                        {% if r <= 2 %}
+                            {% set seat_cls = 'seat-lux' %}
+                        {% elif r <= 5 %}
+                            {% set seat_cls = 'seat-bus' %}
+                        {% else %}
+                            {% set seat_cls = 'seat-eco' %}
+                        {% endif %}
+                        {# --------------------- #}
+                        
+                        {% set unique_id = 'seat_' ~ posto ~ '_p' ~ p.index %}
+
+                        {% if posto in posti_occupati %}
+                            <button type="button" class="btn seat-btn seat-occupied">{{ posto }}</button>
+                        {% else %}
+                            <input type="radio" class="btn-check seat-check" 
+                                   name="posto_{{ p.index }}" 
+                                   id="{{ unique_id }}" 
+                                   value="{{ posto }}" required>
+                            <label class="btn btn-outline-light seat-btn {{ seat_cls }}" 
+                                   for="{{ unique_id }}">{{ posto }}</label>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <button class="btn btn-success btn-lg px-5 mt-3">Vai al Pagamento →</button>
+  </form>
+</div>
+{% endblock %}

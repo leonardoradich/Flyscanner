@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compagnia.css') }}">
+
+<div class="tratta-gestione-container">
+  
+  <div class="header-card">
+    <h2>🛫 Gestione Tratta</h2>
+    <p class="text-muted">Gestisci i voli programmati e i dettagli della rotta</p>
+  </div>
+
+  <div class="route-visualizer">
+    <div class="route-point">
+        <span class="route-code">{{ tratta.decollo }}</span>
+        <small>Partenza</small>
+    </div>
+    <div class="route-arrow">➝</div>
+    <div class="route-point">
+        <span class="route-code">{{ tratta.atterraggio }}</span>
+        <small>Arrivo</small>
+    </div>
+    <div class="route-arrow" style="margin-left: 15px;">⏱</div>
+    <div class="route-meta">
+        {{ tratta.durata }} min
+    </div>
+  </div>
+
+  <div class="volo-section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3>✈️ Voli in programma</h3>
+        <span class="badge" style="background: #e2e6ea; color: #333;">{{ voli|length }} voli attivi</span>
+    </div>
+
+    {% if voli %}
+    <div style="overflow-x: auto;"> <table class="table-modern"> <thead>
+            <tr>
+              <th>Data e Ora</th>
+              <th>Aereo Assegnato</th>
+              <th class="text-end">Azioni</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for v in voli %}
+            <tr>
+              <td>
+                <strong>{{ v.data_volo.strftime("%d/%m/%Y") }}</strong><br>
+                <small class="text-muted">{{ v.data_volo.strftime("%H:%M") }}</small>
+              </td>
+              <td>
+                <span style="font-weight: 500;">{{ v.aereo_rel.modello }}</span>
+              </td>
+              <td class="text-end">
+                <form action="{{ url_for('compagnia.delete_volo', id_volo=v.id_volo) }}" method="POST" style="display:inline;">
+                  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('⚠️ Sei sicuro di voler cancellare questo volo? L\'azione è irreversibile.')" title="Elimina Volo">
+                    🗑️
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 Nessun volo programmato per questa tratta.</p>
+        <small>Clicca su "Aggiungi volo" per iniziare.</small>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="actions">
+    <a href="{{ url_for('compagnia.dashboard') }}" class="btn btn-secondary">⬅️ Torna alla Dashboard</a>
+    <a href="{{ url_for('compagnia.add_volo', id_tratta=tratta.id_tratta) }}" class="btn btn-primary">➕ Aggiungi un nuovo volo</a>
+  </div>
+
+</div>
+{% endblock %}

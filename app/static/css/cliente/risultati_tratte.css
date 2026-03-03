@@ -1,0 +1,85 @@
+.results-section {
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.flight-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1.2rem;
+}
+
+.flight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.flight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.flight-header h3 {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.flight-date {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.flight-body p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+.price-section {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.price.economy { color: #2b8a3e; }
+.price.business { color: #1d4ed8; }
+.price.luxury { color: #b91c1c; }
+
+.btn.buy {
+  display: inline-block;
+  margin-top: 0.8rem;
+  background: #007bff;
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn.buy:hover {
+  background: #0056b3;
+}
+
+.no-results {
+  text-align: center;
+  margin-top: 2rem;
+  color: #888;
+  font-size: 1.1rem;
+}

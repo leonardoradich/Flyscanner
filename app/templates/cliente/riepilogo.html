@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Riepilogo Ordine{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <h2 class="text-primary mb-4">🧾 Riepilogo Ordine (Volo Diretto)</h2>
+
+  <div class="alert alert-success text-center mb-4">
+      <h3 class="mb-0">Totale Ordine: €{{ totale_generale }}</h3>
+  </div>
+
+  <form method="POST" action="{{ url_for('cliente.conferma_acquisto', id_volo=volo.id_volo) }}">
+    <input type="hidden" name="num_passeggeri" value="{{ num_passeggeri }}">
+
+    {% for p in dati_finali %}
+    <div class="card shadow mb-4">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <strong>👤 Passeggero {{ p.index }}</strong>
+            <span class="badge bg-success fs-6">€{{ p.prezzo }}</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 border-end">
+                    <input type="hidden" name="posto_{{ p.index }}" value="{{ p.posto }}">
+                    <input type="hidden" name="classe_{{ p.index }}" value="{{ p.classe }}">
+                    <input type="hidden" name="stiva_{{ p.index }}" value="{{ p.stiva }}">
+                    <input type="hidden" name="mano_{{ p.index }}" value="{{ p.mano }}">
+                    <input type="hidden" name="prio_{{ p.index }}" value="{{ 'True' if p.prio else '' }}">
+                    <input type="hidden" name="prezzo_{{ p.index }}" value="{{ p.prezzo }}">
+
+                    <ul class="list-unstyled">
+                        <li><strong>Posto:</strong> {{ p.posto }} ({{ p.classe }})</li>
+                        <li><strong>Bagagli:</strong> {{ p.stiva }} stiva, {{ p.mano }} mano</li>
+                        <li><strong>Priority:</strong> {{ 'Sì' if p.prio else 'No' }}</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-8">
+                    <h6 class="mb-3 text-muted">Dati Passeggero</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="small">Nome</label>
+                            <input type="text" name="nome_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="small">Cognome</label>
+                            <input type="text" name="cognome_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="small">Documento</label>
+                            <input type="text" name="doc_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="small">Età</label>
+                            <input type="number" name="eta_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <button class="btn btn-primary w-100 btn-lg mt-3">Conferma e Acquista</button>
+  </form>
+</div>
+{% endblock %}

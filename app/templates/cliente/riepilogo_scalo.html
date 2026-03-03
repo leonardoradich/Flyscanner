@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Riepilogo e Dati{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <h2 class="text-primary mb-4">🧾 Riepilogo Totale</h2>
+
+  <div class="alert alert-success text-center mb-4">
+      <h3 class="mb-0">Totale Ordine: €{{ totale_generale }}</h3>
+  </div>
+
+  <form method="POST" action="{{ url_for('cliente.conferma_acquisto_scalo', id_volo1=volo1.id_volo, id_volo2=volo2.id_volo) }}">
+    <input type="hidden" name="num_passeggeri" value="{{ num_passeggeri }}">
+
+    {% for p in dati_finali %}
+    <div class="card shadow mb-4">
+        <div class="card-header bg-light">
+            <strong>👤 Passeggero {{ p.index }}</strong> - <span class="text-success">Parziale: €{{ p.totale }}</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-5 border-end">
+                    <input type="hidden" name="posto1_{{ p.index }}" value="{{ p.posto1 }}">
+                    <input type="hidden" name="classe1_{{ p.index }}" value="{{ p.classe1 }}">
+                    <input type="hidden" name="stiva1_{{ p.index }}" value="{{ p.stiva1 }}">
+                    <input type="hidden" name="mano1_{{ p.index }}" value="{{ p.mano1 }}">
+                    <input type="hidden" name="prio1_{{ p.index }}" value="{{ 'True' if p.prio1 else '' }}">
+                    <input type="hidden" name="prezzo1_{{ p.index }}" value="{{ p.prezzo1 }}">
+
+                    <input type="hidden" name="posto2_{{ p.index }}" value="{{ p.posto2 }}">
+                    <input type="hidden" name="classe2_{{ p.index }}" value="{{ p.classe2 }}">
+                    <input type="hidden" name="stiva2_{{ p.index }}" value="{{ p.stiva2 }}">
+                    <input type="hidden" name="mano2_{{ p.index }}" value="{{ p.mano2 }}">
+                    <input type="hidden" name="prio2_{{ p.index }}" value="{{ 'True' if p.prio2 else '' }}">
+                    <input type="hidden" name="prezzo2_{{ p.index }}" value="{{ p.prezzo2 }}">
+
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2">
+                            <span class="badge bg-primary">Volo 1</span> Posto <strong>{{ p.posto1 }}</strong><br>
+                            Bagagli: {{ p.stiva1 }} stiva, {{ p.mano1 }} mano
+                        </li>
+                        <li>
+                            <span class="badge bg-warning text-dark">Volo 2</span> Posto <strong>{{ p.posto2 }}</strong><br>
+                            Bagagli: {{ p.stiva2 }} stiva, {{ p.mano2 }} mano
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-7">
+                    <h6 class="mb-3 text-muted">Inserisci i dati del passeggero</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label small">Nome</label>
+                            <input type="text" name="nome_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Cognome</label>
+                            <input type="text" name="cognome_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Documento</label>
+                            <input type="text" name="doc_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Età</label>
+                            <input type="number" name="eta_pass_{{ p.index }}" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <button class="btn btn-primary w-100 btn-lg mt-3">Conferma e Acquista</button>
+  </form>
+</div>
+{% endblock %}

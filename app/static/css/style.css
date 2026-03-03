@@ -1,0 +1,188 @@
+/* -----------------------------------------------------------
+   1. VARIABILI & RESET (Il cervello dello stile)
+----------------------------------------------------------- */
+:root {
+    /* Palette Colori */
+    --primary-color: #007bff;
+    --primary-dark: #0056b3;
+    --primary-gradient: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    --secondary-color: #6c757d;
+    --secondary-dark: #5a6268;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    
+    /* Sfondi e Testi */
+    --bg-body: #f4f7fb;
+    --bg-card: #ffffff;
+    --text-main: #1c1e21;
+    --text-muted: #6c757d;
+
+    /* Effetti */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    /* Font */
+    --font-main: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* -----------------------------------------------------------
+   2. HEADER & NAVIGATION
+----------------------------------------------------------- */
+header {
+    background: linear-gradient(90deg, #0069d9, #0056b3);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.9);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    color: white;
+    opacity: 1;
+    text-decoration: none;
+}
+
+/* -----------------------------------------------------------
+   3. ELEMENTI COMUNI (Bottoni, Input, Card)
+----------------------------------------------------------- */
+
+/* Bottoni Standard */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary { background: var(--secondary-color); color: white; }
+.btn-secondary:hover { background: var(--secondary-dark); }
+
+.btn-danger { background: var(--danger-color); color: white; }
+.btn-danger:hover { background: #c82333; }
+
+.btn-light { background: #e2e6ea; color: #333; }
+.btn-light:hover { background: #dbe0e5; }
+
+/* Input Form Moderni (Usati in tutte le pagine) */
+.form-control, 
+.form-select, 
+input[type="text"], 
+input[type="number"], 
+input[type="datetime-local"], 
+select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    box-sizing: border-box; /* Importante per i padding */
+}
+
+.form-control:focus, 
+.form-select:focus,
+input:focus, 
+select:focus {
+    border-color: var(--primary-color);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------
+   4. LAYOUT GLOBALI
+----------------------------------------------------------- */
+main {
+    padding: 40px 20px;
+    min-height: 80vh;
+}
+
+footer {
+    background: linear-gradient(90deg, #0056b3, #00408f);
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* -----------------------------------------------------------
+   5. FLASH MESSAGES
+----------------------------------------------------------- */
+.flash-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.flash {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 50px;
+    margin: 5px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.5s ease;
+}
+
+.flash.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.flash.danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.flash.warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.flash.info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+/* Animazione Globale */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility */
+.d-none { display: none !important; }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 1.5rem; }

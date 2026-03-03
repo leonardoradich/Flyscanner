@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dettaglio volo con scalo{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <h2 class="mb-4">✈️ Configurazione Passeggeri</h2>
+  
+  <form method="POST" action="{{ url_for('cliente.seleziona_posti_scalo', id_volo1=volo1.id_volo, id_volo2=volo2.id_volo) }}">
+    
+    <input type="hidden" name="num_passeggeri" value="{{ num_passeggeri }}">
+
+    {% for i in range(1, num_passeggeri + 1) %}
+    <div class="card mb-4 shadow-sm border-dark">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">👤 Passeggero {{ i }}</h5>
+        </div>
+        <div class="card-body">
+            
+            <h6 class="text-primary fw-bold">1️⃣ {{ volo1.tratta_rel.decollo }} → {{ volo1.tratta_rel.atterraggio }}</h6>
+            <div class="row g-3 bg-light p-2 rounded mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">🧳 Bagagli stiva</label>
+                    <input type="number" name="bagagli_stiva1_{{ i }}" value="0" min="0" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">🎒 Bagagli mano</label>
+                    <input type="number" name="bagagli_mano1_{{ i }}" value="1" min="0" class="form-control">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="priority1_{{ i }}" id="p1_{{ i }}">
+                        <label class="form-check-label" for="p1_{{ i }}">Priority</label>
+                    </div>
+                </div>
+            </div>
+
+            <h6 class="text-warning text-dark fw-bold">2️⃣ {{ volo2.tratta_rel.decollo }} → {{ volo2.tratta_rel.atterraggio }}</h6>
+            <div class="row g-3 bg-light p-2 rounded">
+                <div class="col-md-4">
+                    <label class="form-label">🧳 Bagagli stiva</label>
+                    <input type="number" name="bagagli_stiva2_{{ i }}" value="0" min="0" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">🎒 Bagagli mano</label>
+                    <input type="number" name="bagagli_mano2_{{ i }}" value="1" min="0" class="form-control">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="priority2_{{ i }}" id="p2_{{ i }}">
+                        <label class="form-check-label" for="p2_{{ i }}">Priority</label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5">Procedi ai Posti →</button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

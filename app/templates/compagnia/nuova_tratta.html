@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compagnia.css') }}">
+
+<div class="tratta-container">
+  <div class="form-card">
+    <h2>🛫 Nuova tratta</h2>
+    <p class="text-muted mb-4">Definisci la rotta e programma il primo volo.</p>
+
+    <form method="POST">
+      <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Decollo</label>
+            <select name="decollo" id="decollo-select" class="form-select" required>
+            <option value="">-- Seleziona --</option>
+            {% for a in aereoporti %}<option value="{{ a.iata }}">{{ a.citta }} ({{ a.iata }})</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Atterraggio</label>
+            <select name="atterraggio" id="atterraggio-select" class="form-select" required>
+            <option value="">-- Prima il decollo --</option>
+            </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Durata (min)</label>
+            <input type="number" name="durata" class="form-control" min="1" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Data e Ora</label>
+            <input type="datetime-local" name="data_volo" id="data-volo" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Aereo</label>
+        <select name="aereo" id="aereo-select" class="form-select" required>
+          <option value="">-- Seleziona data --</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Prezzo Base (€)</label>
+        <input type="number" step="0.01" name="prezzo" class="form-control" required placeholder="Es. 49.99">
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">Crea Tratta e Volo ✈️</button>
+        <a href="{{ url_for('compagnia.dashboard') }}" class="btn btn-light">Annulla</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const [selDecollo, selAtterraggio, inpData, selAereo] = ["decollo-select", "atterraggio-select", "data-volo", "aereo-select"].map(id => document.getElementById(id));
+
+  // Fetch Destinazioni
+  selDecollo.addEventListener("change", async () => {
+    if(!selDecollo.value) return;
+    selAtterraggio.innerHTML = "<option>Caricamento...</option>";
+    const data = await (await fetch(`/compagnia/aeroporti_destinazione/${selDecollo.value}`)).json();
+    
+    selAtterraggio.innerHTML = data.length ? "" : `<option value="">Nessuna destinazione</option>`;
+    data.forEach(a => selAtterraggio.add(new Option(`${a.citta} (${a.iata})`, a.iata)));
+  });
+
+  // Fetch Aerei
+  inpData.addEventListener("change", async () => {
+    if(!inpData.value) return;
+    selAereo.innerHTML = "<option>Caricamento...</option>";
+    const data = await (await fetch(`/compagnia/aerei_liberi/${inpData.value}`)).json();
+
+    selAereo.innerHTML = data.length ? "" : `<option value="">Nessun aereo disponibile</option>`;
+    data.forEach(a => selAereo.add(new Option(a.modello, a.id)));
+  });
+});
+</script>
+{% endblock %}

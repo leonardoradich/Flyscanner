@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compagnia.css') }}">
+<div class="add-volo-container">
+  <div class="form-card">
+    <h2 class="mb-3">➕ Aggiungi volo</h2>
+    <div class="alert alert-light border mb-4">
+        <strong>Tratta:</strong> {{ tratta.decollo }} → {{ tratta.atterraggio }} <br>
+        <small class="text-muted">Durata: {{ tratta.durata }} minuti</small>
+    </div>
+
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Data e Ora</label>
+        <input type="datetime-local" name="data_volo" id="data-volo" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Aereo</label>
+        <select name="aereo" id="aereo-select" class="form-select" required>
+          <option value="">-- Seleziona prima la data --</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+          <label class="form-label">Prezzo Base (€)</label>
+          <input type="number" step="0.01" name="prezzo" class="form-control" required placeholder="Es. 49.99">
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">Aggiungi volo ✈️</button>
+        <a href="{{ url_for('compagnia.gestisci_tratta', id_tratta=tratta.id_tratta) }}" class="btn btn-secondary">Torna indietro</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const inpData = document.getElementById("data-volo");
+  const selAereo = document.getElementById("aereo-select");
+
+  inpData.addEventListener("change", async () => {
+    if(!inpData.value) return;
+    selAereo.innerHTML = "<option>Caricamento...</option>";
+    
+    const data = await (await fetch(`/compagnia/aerei_liberi/${inpData.value}`)).json();
+    
+    selAereo.innerHTML = data.length ? "" : `<option value="">Nessun aereo libero</option>`;
+    data.forEach(a => selAereo.add(new Option(a.modello, a.id)));
+  });
+});
+</script>
+{% endblock %}

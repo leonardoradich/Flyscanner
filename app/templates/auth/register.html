@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrazione - Compagnia Aerea{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-8 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);">
+                    <h3 class="fw-bold mb-0"><i class="fas fa-user-plus me-2"></i>Nuovo Account</h3>
+                    <small class="opacity-75">Unisciti alla nostra flotta</small>
+                </div>
+
+                <div class="card-body p-5">
+                    <form method="post">
+                        
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control rounded-3" id="nome" name="nome" placeholder="Il tuo nome" required>
+                            <label for="nome"><i class="fas fa-user me-1 text-muted"></i> Nickname</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="date" class="form-control rounded-3" id="data_nascita" name="data_nascita" required>
+                            <label for="data_nascita"><i class="fas fa-calendar-alt me-1 text-muted"></i> Data di nascita</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control rounded-3" id="email" name="email" placeholder="nome@esempio.com" required>
+                            <label for="email"><i class="fas fa-envelope me-1 text-muted"></i> Email</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="password" class="form-control rounded-3" id="password" name="password" placeholder="Password" required>
+                            <label for="password"><i class="fas fa-lock me-1 text-muted"></i> Password</label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm" style="background: linear-gradient(135deg, #4e73df 0%, #224abe 100%); border: none;">
+                                Crea Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 border-0">
+                    <div class="small">
+                        Hai già un account? 
+                        <a href="{{ url_for('auth.login') }}" class="text-primary fw-bold text-decoration-none">Accedi qui</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

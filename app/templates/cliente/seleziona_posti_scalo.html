@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Seleziona posti Scalo{% endblock %}
+
+{% block content %}
+<style>
+  .seat-btn { width: 40px; height: 35px; margin: 2px; font-size: 0.7rem; padding: 0; }
+  
+  /* STILI CLASSI */
+  .seat-eco { border-color: #0d6efd; color: #0d6efd; }
+  .seat-bus { border-color: #ffc107; color: #ffc107; font-weight: bold; }
+  .seat-lux { border-color: #6f42c1; color: #6f42c1; font-weight: 900; border-width: 2px; }
+
+  .seat-occupied { background-color: #ccc; border-color: #ccc; color: white; pointer-events: none; }
+  .seat-check:checked + .seat-btn { background-color: currentColor; color: white; }
+</style>
+
+<div class="container my-4 text-center">
+  <h3 class="mb-3">Seleziona i posti</h3>
+
+  <div class="d-flex justify-content-center gap-3 mb-4 small">
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-2 border-purple text-purple me-1" style="color: #6f42c1; border-color: #6f42c1;">L</span> Luxury</div>
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-warning text-warning me-1">B</span> Business</div>
+      <div class="d-flex align-items-center"><span class="badge bg-white border border-primary text-primary me-1">E</span> Economy</div>
+  </div>
+
+  <form method="POST" action="{{ url_for('cliente.riepilogo_scalo', id_volo1=volo1.id_volo, id_volo2=volo2.id_volo) }}">
+    <input type="hidden" name="num_passeggeri" value="{{ num_passeggeri }}">
+
+    {% for p in preferenze_passeggeri %}
+    
+    <input type="hidden" name="bagagli_stiva1_{{ p.index }}" value="{{ p.bag_stiva1 }}">
+    <input type="hidden" name="bagagli_mano1_{{ p.index }}" value="{{ p.bag_mano1 }}">
+    {% if p.priority1 %}<input type="hidden" name="priority1_{{ p.index }}" value="1">{% endif %}
+    
+    <input type="hidden" name="bagagli_stiva2_{{ p.index }}" value="{{ p.bag_stiva2 }}">
+    <input type="hidden" name="bagagli_mano2_{{ p.index }}" value="{{ p.bag_mano2 }}">
+    {% if p.priority2 %}<input type="hidden" name="priority2_{{ p.index }}" value="1">{% endif %}
+
+    <div class="card mb-5 border-secondary">
+        <div class="card-header bg-secondary text-white fw-bold">
+            Passeggero {{ p.index }}
+        </div>
+        <div class="card-body">
+            <div class="row justify-content-center">
+                
+                <div class="col-md-5 mb-4">
+                    <h6 class="text-primary">1️⃣ {{ volo1.tratta_rel.decollo }} → {{ volo1.tratta_rel.atterraggio }}</h6>
+                    <div class="d-inline-block border p-3 rounded bg-white">
+                        {% set file = (volo1.aereo_rel.posti_totali // 6) + 1 %}
+                        {% for r in range(1, file) %}
+                        <div class="d-flex justify-content-center">
+                            {% for c in ['A','B','C','D','E','F'] %}
+                                {% set posto = r ~ c %}
+                                
+                                {# LOGICA CLASSI VOLO 1 #}
+                                {% if r <= 2 %}{% set seat_cls = 'seat-lux' %}
+                                {% elif r <= 5 %}{% set seat_cls = 'seat-bus' %}
+                                {% else %}{% set seat_cls = 'seat-eco' %}
+                                {% endif %}
+                                
+                                {% set unique_id = 'v1_' ~ posto ~ '_p' ~ p.index %}
+                                
+                                {% if posto in posti_occupati1 %}
+                                    <button type="button" class="btn seat-btn seat-occupied">{{ posto }}</button>
+                                {% else %}
+                                    <input type="radio" class="btn-check seat-check" 
+                                           name="posto1_{{ p.index }}" 
+                                           id="{{ unique_id }}" 
+                                           value="{{ posto }}" required>
+                                    <label class="btn btn-outline-light seat-btn {{ seat_cls }}" 
+                                           for="{{ unique_id }}">{{ posto }}</label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="col-md-5 mb-4">
+                    <h6 class="text-warning text-dark">2️⃣ {{ volo2.tratta_rel.decollo }} → {{ volo2.tratta_rel.atterraggio }}</h6>
+                    <div class="d-inline-block border p-3 rounded bg-white">
+                        {% set file2 = (volo2.aereo_rel.posti_totali // 6) + 1 %}
+                        {% for r in range(1, file2) %}
+                        <div class="d-flex justify-content-center">
+                            {% for c in ['A','B','C','D','E','F'] %}
+                                {% set posto = r ~ c %}
+                                
+                                {# LOGICA CLASSI VOLO 2 #}
+                                {% if r <= 2 %}{% set seat_cls = 'seat-lux' %}
+                                {% elif r <= 5 %}{% set seat_cls = 'seat-bus' %}
+                                {% else %}{% set seat_cls = 'seat-eco' %}
+                                {% endif %}
+                                
+                                {% set unique_id = 'v2_' ~ posto ~ '_p' ~ p.index %}
+
+                                {% if posto in posti_occupati2 %}
+                                    <button type="button" class="btn seat-btn seat-occupied">{{ posto }}</button>
+                                {% else %}
+                                    <input type="radio" class="btn-check seat-check" 
+                                           name="posto2_{{ p.index }}" 
+                                           id="{{ unique_id }}" 
+                                           value="{{ posto }}" required>
+                                    <label class="btn btn-outline-light seat-btn {{ seat_cls }}" 
+                                           for="{{ unique_id }}">{{ posto }}</label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <button class="btn btn-success btn-lg px-5 mt-3">Concludi e Inserisci Dati →</button>
+  </form>
+</div>
+{% endblock %}
